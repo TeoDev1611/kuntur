@@ -1,0 +1,6 @@
+pyzmq
+ultralytics
+torch
+numpy
+opencv-python
+faiss-cpu
