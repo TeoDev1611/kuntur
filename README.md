@@ -1,96 +1,59 @@
-# 👮‍♂️ Chapa IA: Inteligencia Artificial para la Seguridad Comunitaria
+# 🦅 KUNTUR | Vigilancia Inteligente para Comercios
 
-**Chapa IA** es un sistema de vigilancia distribuida de código abierto diseñado
-específicamente para el contexto de inseguridad en **Ecuador**. A diferencia de
-los sistemas de cámaras tradicionales que solo graban, **Chapa IA** analiza,
-entiende y alerta sobre patrones delictivos en tiempo real utilizando Visión
-Computacional y lógica de eventos distribuida.
+**Kuntur** (del quechua: *Cóndor*) es un sistema de vigilancia local-first diseñado para la seguridad en locales comerciales (tiendas de ropa, restaurantes, almacenes). Utiliza Inteligencia Artificial para detectar comportamientos sospechosos y aglomeraciones en tiempo real.
 
-> **Misión:** Empoderar a los barrios ecuatorianos con tecnología de punta,
-> gratuita y fácil de instalar, para prevenir delitos antes de que ocurran.
+![Licencia](https://img.shields.io/badge/license-MIT-blue.svg)
+![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?logo=go)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python)
+![YOLOv8](https://img.shields.io/badge/AI-YOLOv8-FF6F00?logo=ultralytics)
 
----
+## 🚀 Características
+- **Arquitectura Híbrida:** Ingestor de video de alto rendimiento en Go y cerebro de IA en Python unidos por ZeroMQ.
+- **Detección Comercial:** Prioriza la detección de personas con mochilas, bolsos y aglomeraciones.
+- **Multi-Protocolo:** Soporte para cámaras RTSP (profesionales) y HTTP/MJPEG (móviles/genéricas).
+- **Dashboard en Tiempo Real:** Interfaz moderna para el monitoreo de múltiples cámaras y visualización de alertas.
+- **Evidencia Automática:** Captura de imágenes instantánea ante eventos sospechosos.
 
-## 🏗️ Arquitectura del Sistema
+## 🛠️ Arquitectura Técnica
+1. **The Muscles (Go):** Gestiona la conexión con las cámaras y un Ring Buffer de frames para asegurar cero pérdida de datos.
+2. **The Bridge (ZMQ):** Puente de baja latencia que transfiere frames crudos a Python.
+3. **The Brain (Python):** Ejecuta modelos de visión por computadora (Ultralytics YOLOv8) para el análisis de seguridad.
 
-El sistema utilize una arquitectura híbrida de alto rendimiento para garantizar
-que pueda correr en hardware modesto (nodos de barrio) sin depender de la nube.
+## 📦 Instalación y Configuración
 
-1. **Chapa-Ingestor (Go):** El "músculo". Gestiona flujos RTSP, decodifica
-   frames y orquesta la concurrencia.
-2. **Chapa-Brain (Python):** El "ojo". Ejecuta modelos YOLOv10 y extracción de
-   vectors.
-3. **Chapa-Bridge (ZeroMQ):** El "nervio". Puente de ultra-baja latencia para
-   transferencia de frames raw.
-4. **Chapa-Interface (M3):** El "rostro". Panel de control moderno basado en
-   Material Design 3.
+### Requisitos Previos
+- **Go** (v1.21 o superior)
+- **Python** (v3.10 o superior)
+- **OpenCV** y dependencias de sistema.
 
----
+### Setup Rápido
+1. Clona el repositorio:
+   ```bash
+   git clone https://github.com/tu-usuario/kuntur.git
+   cd kuntur
+   ```
 
-## 🛠️ Instalación y Uso Rápido
+2. Configura el entorno:
+   ```bash
+   make setup
+   ```
 
-### Requisitos
+3. Ejecuta el sistema (en dos terminales):
+   - **Terminal 1 (IA):** `make run-bridge`
+   - **Terminal 2 (Servidor):** `make run-ingestor`
 
-- Go 1.22+
-- Python 3.12+
-- Bibliotecas de sistema para ZeroMQ (`libzmq`)
+4. Accede al dashboard: `http://localhost:8080`
 
-### Configuración del Entorno
+## 📋 Roadmap de Desarrollo
+- [x] Fase 1: Ingestor Go y Bridge ZMQ.
+- [x] Fase 2: Integración de IA YOLOv8 y Multiviewer.
+- [x] Fase 3: Sistema de Captura de Evidencia.
+- [ ] Fase 4: Notificaciones en tiempo real (Telegram/WhatsApp).
+- [ ] Fase 5: Base de Datos de Eventos y Reportes.
+- [ ] Fase 6: Autenticación y Seguridad de Acceso.
 
-```bash
-# 1. Clonar y configurar entorno (instala venv y dependencias python)
-make setup
-
-# 2. Compilar el orquestador Go
-make build
-```
-
-### Ejecución
-
-Para iniciar el sistema completo (Ingestor + UI + Brain Bridge):
-
-```bash
-# Terminal 1: Iniciar el cerebro (Python)
-make run-bridge
-
-# Terminal 2: Iniciar el orquestador y la interfaz (Go)
-make run-ingestor
-```
-
-Luego accede a **`http://localhost:8080`** para gestionar tus cámaras.
+## 🤝 Contribuciones
+¡Kuntur es un proyecto abierto! Si tienes ideas para mejorar la vigilancia comunitaria o comercial, siéntete libre de abrir un PR.
 
 ---
-
-## 📊 Estado Actual del Proyecto
-
-- [x] **Fase 0:** Estructura base y comunicación ZeroMQ establecida.
-- [x] **Fase 1:** Ring Buffer de alta performance y transferencia de frames raw.
-- [x] **Fase 1.5:** Interfaz de usuario professional con **Material Design 3**.
-- [ ] **Fase 2:** Integración de YOLOv10 para detección de amenazas (En
-      desarrollo).
-
----
-
-## 📂 Estructura del Proyecto
-
-```text
-chapa-ia/
-├── cmd/chapa-server/       # Orquestador principal (Go + Web Server)
-├── pkg/
-│   ├── detector/           # Gestión de cámaras y alertas
-│   ├── stream/             # Captura RTSP y Ring Buffer
-├── engine/                 # Motor de IA (Python)
-│   ├── bridge/             # Listener ZeroMQ
-│   └── core/               # Lógica de inferencia
-├── web/                    # Interfaz M3 (HTML/JS)
-└── Makefile                # Automatización de build y tareas
-```
-
----
-
-## 🔒 Seguridad y Privacidad
-
-- **Local-First:** Todo el procesamiento ocurre en el nodo local. Sin nube.
-- **Privacidad por Diseño:** Preparado para anonimización automática (pixelado).
-- **Cifrado Local:** Logs y evidencia protegidos con AES-256.
-
+Desarrollado con ❤️ para la seguridad local.

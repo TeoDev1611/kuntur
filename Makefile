@@ -1,36 +1,32 @@
-# Makefile for Chapa IA
+# Makefile para KUNTUR - Vigilancia Inteligente
 
-GO_BIN=chapa-server
+GO_BIN=kuntur-server
 PYTHON_VENV=.venv
 PYTHON=$(PYTHON_VENV)/bin/python
 PIP=$(PYTHON_VENV)/bin/pip
 
-.PHONY: all setup build run-bridge run-ingestor test-integration clean
+.PHONY: all setup build run-bridge run-ingestor clean
 
 all: setup build
 
 setup:
-	@echo "📦 Setting up environment..."
-	mkdir -p data config web
+	@echo "🦅 Configurando KUNTUR..."
+	mkdir -p data/captures config web
 	[ -d $(PYTHON_VENV) ] || python3 -m venv $(PYTHON_VENV)
-	$(PIP) install -r engine/requirements.txt
+	$(PIP) install ultralytics opencv-python numpy zmq
 
 build:
-	@echo "💪 Building Go Ingestor..."
+	@echo "💪 Compilando Ingestor Go..."
 	go build -o $(GO_BIN) ./cmd/chapa-server/main.go
 
 run-bridge:
-	@echo "🧠 Starting Python Brain..."
+	@echo "🦅 Iniciando Cerebro KUNTUR (Python)..."
 	$(PYTHON) engine/bridge/main.py
 
 run-ingestor: build
-	@echo "💪 Starting Go Ingestor..."
+	@echo "💪 Iniciando Ingestor KUNTUR (Go)..."
 	./$(GO_BIN)
-
-test-integration: build
-	@echo "🚀 Running integration test..."
-	./scripts/test_integration.sh
 
 clean:
 	rm -f $(GO_BIN)
-	rm -rf $(PYTHON_VENV)
+	rm -rf data/captures/*

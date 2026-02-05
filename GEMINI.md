@@ -1,36 +1,32 @@
-# GEMINI.md - Chapa IA Project Context
+# 🦅 KUNTUR - Contexto del Proyecto IA
 
-This file provides the current technical context and roadmap for the AI Agent.
+## 👮‍♂️ Resumen
+**Kuntur** es el sucesor de Chapa IA. Un sistema de vigilancia comercial enfocado en prevenir robos mediante el análisis de comportamiento (mochilas, bolsos) y flujo de personas.
 
-## 👮‍♂️ Project Overview
-**Chapa IA** is a local-first surveillance system for Ecuador. It separates the "Muscles" (Go) from the "Eyes" (Python) using a ZeroMQ bridge for high-performance frame processing.
+## 🛠️ Stack Tecnológico
+- **ZMQ Bridge:** Patrón PUSH/PULL para envío de frames multicanal.
+- **Go Side:** `gortsplib/v5` para RTSP y lector MJPEG custom para HTTP.
+- **Python Side:** Ultralytics YOLOv8 con inferencia optimizada (multithreading y skip-frames).
+- **Frontend:** HTML5/CSS3/JS puro para máxima compatibilidad.
 
-## 🛠️ Current Tech Stack & Integration
-- **ZMQ Bridge:** PUSH/PULL pattern on `tcp://localhost:5555`.
-- **Go Side:** `pkg/stream` handles `RingBuffer` (100 frames) and RTSP capture via `aler9/gortsplib@v1.0.1`.
-- **Python Side:** `engine/bridge/main.py` receives raw bytes and monitors throughput (FPS).
-- **Frontend:** Material Design 3 (M3) UI served at `:8080`.
+## 📊 Progreso de Fases
 
-## 📊 Phase Roadmap & Progress
+### ✅ Fase 1 & 2 (Completadas)
+- [x] Ingestor multicanal (Go).
+- [x] Bridge multipart (ID Cámara + Data).
+- [x] Inferencia YOLOv8 en Python (Personas, Vehículos, Mochilas).
+- [x] Multiviewer dinámico en ventana OpenCV.
 
-### ✅ Phase 0 & 1 (Infrastructure)
-- [x] Initial structure and ZMQ boilerplate.
-- [x] High-performance Ring Buffer in Go.
-- [x] Raw bytes transfer (Go -> Python) verified at ~30 FPS.
-- [x] Stabilized Go dependencies (`gortsplib` + `x/net`).
+### ✅ Fase 3 (Evidencia)
+- [x] Servidor de archivos estáticos en Go para capturas.
+- [x] Lógica de guardado por importancia comercial.
+- [x] Muro de evidencias en el Dashboard Web.
 
-### ✅ Phase 1.5 (Management & UI)
-- [x] **Material Design 3** Web Interface.
-- [x] Dynamic Camera Management (Add/List/Status).
-- [x] Simulated RTSP connection health-checks.
+### 🚧 Fase 4 (Siguiente paso)
+- [ ] Integración de Bot de Telegram para alertas remotas.
+- [ ] Implementación de base de datos ligera (SQLite) para historial de eventos.
+- [ ] Traducción completa de logs y mensajes de sistema.
 
-### 🚧 Phase 2 (AI Brain) - NEXT
-- [ ] Install and configure `ultralytics` in the Python venv.
-- [ ] Load YOLOv10 weights in `engine/core`.
-- [ ] Convert ZMQ byte stream to OpenCV images in Python.
-- [ ] Implement first detection logic (Motorcycles/People).
-
-## 📝 Technical Notes
-- **Development:** Use `make setup` for initial environment prep.
-- **Testing:** Use `./scripts/test_integration.sh` to verify the bridge.
-- **UI:** The frontend uses Material Web Components via CDN for a modern look without heavy build steps.
+## 📝 Notas Técnicas
+- **Python 3.14:** Precaución con dependencias externas, preferir implementaciones nativas o librerías maduras (OpenCV/Ultralytics).
+- **Optimización:** La inferencia se realiza 1 de cada 2 frames para mantener fluidez en CPUs domésticas.

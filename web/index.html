@@ -3,158 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chapa IA | Control Center</title>
-    
-    <!-- Material Design 3 Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <title>KUNTUR | Vigilancia Inteligente</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
     
-    <!-- Material Web Components (Bundle) -->
-    <script type="module" src="https://cdn.jsdelivr.net/npm/@material/web@1.0.1/all.js"></script>
-    
     <style>
-        :root {
-            --md-sys-color-primary: #0061a4;
-            --md-sys-color-on-primary: #ffffff;
-            --md-sys-color-surface: #fdfbff;
-            --md-sys-color-surface-container: #f3f3fa;
-            font-family: 'Roboto', sans-serif;
-        }
-
-        body {
-            margin: 0;
-            background-color: var(--md-sys-color-surface);
-            color: #1a1c1e;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-        }
-
-        header {
-            background-color: var(--md-sys-color-surface-container);
-            padding: 16px 24px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            border-bottom: 1px solid #e1e2ec;
-        }
-
-        .container {
-            display: grid;
-            grid-template-columns: 350px 1fr;
-            gap: 24px;
-            padding: 24px;
-            flex-grow: 1;
-            overflow: hidden;
-        }
-
-        .side-panel {
-            background-color: var(--md-sys-color-surface-container);
-            border-radius: 28px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .main-content {
-            overflow-y: auto;
-            padding-right: 8px;
-        }
-
-        .camera-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 16px;
-        }
-
-        .md-card {
-            background-color: white;
-            border-radius: 12px;
-            padding: 16px;
-            border: 1px solid #e1e2ec;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            position: relative;
-        }
-
-        .status-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 4px 12px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        .status-online { background-color: #e8f5e9; color: #2e7d32; }
-        .status-offline { background-color: #ffebee; color: #c62828; }
-
-        .fab-add {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-        }
-
-        md-filled-text-field { width: 100%; }
-        h1, h2, h3 { margin: 0; font-weight: 400; }
-        
-        .empty-state {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 300px;
-            color: #74777f;
-        }
+        body { margin: 0; font-family: 'Inter', sans-serif; background: #0f172a; color: #f8fafc; height: 100vh; display: flex; flex-direction: column; }
+        header { padding: 12px 24px; background: #1e293b; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #334155; }
+        .badge { background: #ef4444; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+        .dashboard { display: grid; grid-template-columns: 300px 1fr 350px; flex-grow: 1; gap: 1px; background: #334155; overflow: hidden; }
+        .col { background: #0f172a; display: flex; flex-direction: column; overflow: hidden; }
+        .col-header { padding: 16px; background: #1e293b; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: #94a3b8; display: flex; justify-content: space-between; }
+        .scroll { flex-grow: 1; overflow-y: auto; padding: 16px; }
+        .cam-item { background: #1e293b; border-radius: 8px; padding: 12px; margin-bottom: 12px; border: 1px solid #334155; }
+        .status-on { color: #10b981; font-size: 0.75rem; display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+        .alert-card { background: #1e293b; border-radius: 8px; overflow: hidden; margin-bottom: 16px; border: 1px solid #450a0a; }
+        .alert-info { padding: 8px; font-size: 0.75rem; background: #7f1d1d; color: #fecaca; display: flex; justify-content: space-between; }
+        input { width: 100%; background: #1e293b; border: 1px solid #334155; padding: 10px; border-radius: 6px; color: white; margin-bottom: 12px; box-sizing: border-box; }
+        button { width: 100%; background: #0284c7; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        button:hover { background: #0369a1; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
     </style>
 </head>
 <body>
     <header>
-        <span class="material-symbols-outlined" style="font-size: 32px; color: var(--md-sys-color-primary);">shield_with_heart</span>
-        <h1>Chapa IA</h1>
-        <div style="flex-grow: 1;"></div>
-        <md-standard-icon-button><span class="material-symbols-outlined">settings</span></md-standard-icon-button>
-        <md-standard-icon-button><span class="material-symbols-outlined">account_circle</span></md-standard-icon-button>
+        <div style="display:flex; align-items:center; gap:12px;">
+            <span class="material-symbols-outlined" style="color:#0ea5e9; font-size:32px;">visibility</span>
+            <h1 style="margin:0; font-size:1.4rem; letter-spacing: 2px;">KUNTUR <span style="font-weight:300; font-size: 0.9rem;">| Ojo de Halcón</span></h1>
+        </div>
+        <div id="live-clock" style="font-family:monospace; color:#94a3b8;">00:00:00</div>
     </header>
 
-    <div class="container">
-        <aside class="side-panel">
-            <h3>Nueva Cámara</h3>
-            <p style="font-size: 0.9rem; color: #44474e;">Configura un nuevo punto de vigilancia en el barrio.</p>
-            
-            <md-filled-text-field id="camName" label="Nombre del punto" placeholder="Ej: Esquina Parque"></md-filled-text-field>
-            <md-filled-text-field id="camURL" label="URL RTSP" placeholder="rtsp://..."></md-filled-text-field>
-            
-            <div style="margin-top: 16px;">
-                <md-filled-button id="btnAdd" style="width: 100%;">
-                    <span class="material-symbols-outlined" slot="icon">videocam</span>
-                    Registrar Cámara
-                </md-filled-button>
+    <div class="dashboard">
+        <!-- REGISTRO -->
+        <div class="col">
+            <div class="col-header">Añadir Cámara</div>
+            <div class="scroll">
+                <label style="font-size:0.7rem; color:#94a3b8; margin-bottom:4px; display:block;">NOMBRE DEL LOCAL / ÁREA</label>
+                <input type="text" id="camName" placeholder="Entrada Principal">
+                <label style="font-size:0.7rem; color:#94a3b8; margin-bottom:4px; display:block;">DIRECCIÓN DEL VIDEO (HTTP/RTSP)</label>
+                <input type="text" id="camURL" placeholder="http://192.168...">
+                <button id="btnAdd">VINCULAR KUNTUR</button>
+                
+                <div style="margin-top:30px; padding:16px; background:#1e293b; border-radius:8px; font-size:0.8rem; color:#94a3b8; border-left: 4px solid #0ea5e9;">
+                    <strong>Reglas de Protección:</strong><br>
+                    • Sujetos con mochilas/bolsos<br>
+                    • Concentración de personas<br>
+                    • Movimiento fuera de horario
+                </div>
             </div>
+        </div>
 
-            <hr style="width: 100%; border: 0; border-top: 1px solid #e1e2ec; margin: 16px 0;">
-            
-            <div style="display: flex; align-items: center; gap: 8px; color: #44474e;">
-                <span class="material-symbols-outlined">info</span>
-                <span style="font-size: 0.8rem;">Los datos se procesan localmente para proteger la privacidad.</span>
+        <!-- LISTA -->
+        <div class="col">
+            <div class="col-header">Cámaras en Red <span id="camCount" style="color:#0ea5e9;">0</span></div>
+            <div class="scroll" id="cameraList">
+                <!-- Dinámico -->
             </div>
-        </aside>
+        </div>
 
-        <main class="main-content">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
-                <h2>Puntos de Vigilancia Activos</h2>
-                <md-assist-chip label="Refrescar" id="btnRefresh">
-                    <span class="material-symbols-outlined" slot="icon">refresh</span>
-                </md-assist-chip>
+        <!-- ALERTAS -->
+        <div class="col" style="background:#020617;">
+            <div class="col-header" style="color:#ef4444;">Centro de Evidencias <span class="badge">VIVO</span></div>
+            <div class="scroll" id="evidenceFeed">
+                <!-- Dinámico -->
             </div>
-
-            <div id="cameraList" class="camera-grid">
-                <!-- Se cargará dinámicamente -->
-            </div>
-        </main>
+        </div>
     </div>
 
     <script>
@@ -163,62 +79,75 @@
                 const resp = await fetch('/api/cameras');
                 const cameras = await resp.json();
                 const list = document.getElementById('cameraList');
+                document.getElementById('camCount').innerText = cameras.length;
                 list.innerHTML = '';
+                cameras.forEach(cam => {
+                    const div = document.createElement('div');
+                    div.className = 'cam-item';
+                    div.innerHTML = `
+                        <div style="font-weight:600;">${cam.name}</div>
+                        <div class="status-on">
+                            <span class="material-symbols-outlined" style="font-size:10px;">lens</span>
+                            PROTEGIDO POR KUNTUR
+                        </div>
+                    `;
+                    list.appendChild(div);
+                });
+            } catch (e) {}
+        }
+
+        async function loadAlerts() {
+            try {
+                const resp = await fetch('/api/captures');
+                const files = await resp.json();
+                const feed = document.getElementById('evidenceFeed');
+                const alerts = files.filter(f => f.startsWith('ALERTA')).sort().reverse().slice(0, 10);
                 
-                if (!cameras || cameras.length === 0) {
-                    list.innerHTML = `
-                        <div class="empty-state">
-                            <span class="material-symbols-outlined" style="font-size: 64px; margin-bottom: 16px;">visibility_off</span>
-                            <p>No hay cámaras activas. Añade una para comenzar.</p>
-                        </div>`;
+                if (alerts.length === 0) {
+                    feed.innerHTML = '<div style="text-align:center; color:#475569; margin-top:40px;">Sin capturas registradas</div>';
                     return;
                 }
 
-                cameras.forEach(cam => {
-                    const statusClass = cam.status === 'online' ? 'status-online' : 'status-offline';
+                feed.innerHTML = '';
+                alerts.forEach(file => {
+                    const parts = file.split('_');
+                    const timeStr = parts[2].replace('.jpg','');
                     const card = document.createElement('div');
-                    card.className = 'md-card';
+                    card.className = 'alert-card';
                     card.innerHTML = `
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                            <h3 style="font-size: 1.2rem; font-weight: 500;">${cam.name}</h3>
-                            <span class="status-chip ${statusClass}">
-                                <span class="material-symbols-outlined" style="font-size: 14px;">fiber_manual_record</span>
-                                ${cam.status.toUpperCase()}
-                            </span>
+                        <div class="alert-info">
+                            <span>ALERTA DE SEGURIDAD</span>
+                            <span>${timeStr.substring(0,2)}:${timeStr.substring(2,4)}:${timeStr.substring(4,6)}</span>
                         </div>
-                        <p style="font-size: 0.85rem; color: #44474e; margin: 4px 0;">${cam.url}</p>
-                        <div style="margin-top: 12px; display: flex; gap: 8px;">
-                            <md-outlined-button style="--md-outlined-button-container-shape: 8px;">Ver Stream</md-outlined-button>
-                            <md-icon-button><span class="material-symbols-outlined">delete</span></md-icon-button>
-                        </div>
+                        <img src="/captures/${file}" style="width:100%; display:block;">
                     `;
-                    list.appendChild(card);
+                    feed.appendChild(card);
                 });
-            } catch (e) {
-                console.error("Error cargando cámaras:", e);
-            }
+            } catch (e) {}
         }
 
         document.getElementById('btnAdd').onclick = async () => {
             const name = document.getElementById('camName').value;
             const url = document.getElementById('camURL').value;
             if(!name || !url) return;
-
             await fetch('/api/cameras', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ name, url })
             });
-            
             document.getElementById('camName').value = '';
             document.getElementById('camURL').value = '';
             loadCameras();
         };
 
-        document.getElementById('btnRefresh').onclick = loadCameras;
+        setInterval(() => {
+            document.getElementById('live-clock').innerText = new Date().toLocaleTimeString();
+        }, 1000);
 
         loadCameras();
+        loadAlerts();
         setInterval(loadCameras, 10000);
+        setInterval(loadAlerts, 3000);
     </script>
 </body>
 </html>

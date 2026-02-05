@@ -6,6 +6,7 @@ import (
 
 // Frame represents a single video frame with its metadata
 type Frame struct {
+	CameraID  string
 	Data      []byte
 	Timestamp int64
 	Width     int
